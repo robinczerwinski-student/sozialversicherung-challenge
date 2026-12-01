@@ -1,6 +1,6 @@
 // Service Worker: speichert die App für die Offline-Nutzung des Lernmodus.
 // Spiel-Anfragen (/api/...) werden nie zwischengespeichert.
-const VERSION = 'svc-v1.1.1';
+const VERSION = 'svc-v1.2.0';
 const ASSETS = [
   './', './index.html', './manifest.webmanifest', './css/app.css',
   './js/app.js', './js/ui.js', './js/store.js', './js/learn.js', './js/quiz.js', './js/qr.js',
