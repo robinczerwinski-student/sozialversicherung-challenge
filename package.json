@@ -3,7 +3,11 @@
   "version": "1.0.0",
   "description": "SOZIALVERSICHERUNG-CHALLENGE – Lerne. Spiele. Verstehe.",
   "type": "module",
-  "scripts": { "start": "node server.js" },
+  "scripts": {
+    "start": "node server.js",
+    "entpacken": "node werkzeuge/entpacken.mjs",
+    "packen": "node werkzeuge/packen.mjs"
+  },
   "engines": { "node": ">=18" },
   "license": "MIT"
 }
