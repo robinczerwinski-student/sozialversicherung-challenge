@@ -1,0 +1,15 @@
+{
+  "/css/app.css": "t",
+  "/icons/apple-touch-icon.png": "b",
+  "/icons/icon-192.png": "b",
+  "/icons/icon.svg": "t",
+  "/index.html": "t",
+  "/js/app.js": "t",
+  "/js/learn.js": "t",
+  "/js/qr.js": "t",
+  "/js/quiz.js": "t",
+  "/js/store.js": "t",
+  "/js/ui.js": "t",
+  "/manifest.webmanifest": "t",
+  "/sw.js": "t"
+}
