@@ -1769,7 +1769,7 @@ function validateSettings(input = {}) {
   if (!Number.isFinite(count) || count < 3) count = 10;
   count = Math.min(count, 40, available || count);
   let timeLimit = Number.parseInt(input.timeLimit, 10);
-  if (![10, 15, 20, 30, 45, 60].includes(timeLimit)) timeLimit = 20;
+  if (![0, 10, 15, 20, 30, 45, 60].includes(timeLimit)) timeLimit = 20; // 0 = keine Zeitbegrenzung
   let teamCount = Number.parseInt(input.teamCount, 10);
   if (!Number.isFinite(teamCount)) teamCount = 2;
   teamCount = Math.max(2, Math.min(6, teamCount));
@@ -1898,9 +1898,14 @@ var Room = class {
     this.index = i;
     this.phase = "question";
     this.paused = false;
-    this.endsAt = this.now() + this.settings.timeLimit * 1e3;
     this.remainingMs = null;
-    this.armTimer(this.endsAt - this.now(), () => this.reveal());
+    if (this.settings.timeLimit > 0) {
+      this.endsAt = this.now() + this.settings.timeLimit * 1e3;
+      this.armTimer(this.endsAt - this.now(), () => this.reveal());
+    } else {
+      // Keine Zeitbegrenzung: aufgelöst wird, wenn alle geantwortet haben oder die Moderation auflöst.
+      this.endsAt = null;
+    }
     this.touch();
     this.emit();
   }
@@ -1949,6 +1954,7 @@ var Room = class {
     }
     this.remainingMs = null;
     this.emit();
+    if (this.phase === "question" && !this.endsAt) this.checkAllAnswered();
   }
   restart() {
     this.resetGame();
